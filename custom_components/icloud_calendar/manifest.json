@@ -1,0 +1,11 @@
+{
+  "domain": "icloud_calendar",
+  "name": "iCloud Calendar",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["calendar"],
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": ["icalendar>=6.3.1", "recurring-ical-events>=3.8.2"],
+  "version": "0.1.0"
+}

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "iCloud Calendar",
+        "description": "Apple Account email and an app-specific password.",
+        "data": {
+          "apple_id": "Apple Account email",
+          "app_password": "App-specific password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to iCloud again",
+        "description": "iCloud refused the password for {apple_id}. Enter a new app-specific password.",
+        "data": {
+          "app_password": "App-specific password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "iCloud refused the email or password.",
+      "cannot_connect": "Could not reach iCloud."
+    },
+    "abort": {
+      "already_configured": "This Apple Account is already set up.",
+      "reauth_successful": "The new password works."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "iCloud Calendar",
+        "menu_options": {
+          "general": "Check interval and calendars",
+          "profiles": "Calendar profiles"
+        }
+      },
+      "general": {
+        "title": "Check interval and calendars",
+        "data": {
+          "scan_interval": "Check for changes every",
+          "calendars": "Calendars to show"
+        },
+        "data_description": {
+          "calendars": "Empty shows all."
+        }
+      },
+      "profiles": {
+        "title": "Calendar profiles",
+        "description": "Pick a calendar. Empty and Submit saves.",
+        "data": {
+          "calendar": "Calendar"
+        }
+      },
+      "profile": {
+        "title": "{calendar}",
+        "description": "iCloud colour: {icloud_color}",
+        "data": {
+          "kind": "Type",
+          "name": "Display name",
+          "color": "Colour",
+          "icon": "Icon",
+          "picture": "Picture",
+          "default_new": "Pre-selected for new events"
+        },
+        "data_description": {
+          "name": "Empty keeps the iCloud name.",
+          "picture": "Path such as /local/ellen.jpg, or a web address."
+        }
+      }
+    },
+    "error": {
+      "invalid_picture": "Start with / or http(s)://"
+    }
+  },
+  "selector": {
+    "calendar_kind": {
+      "options": {
+        "person": "Person",
+        "category": "Category"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Refresh",
+      "description": "Checks iCloud now."
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "iCloud Calendar",
+        "description": "Apple-konto (mail) og en appspecifik adgangskode.",
+        "data": {
+          "apple_id": "Apple-konto (mail)",
+          "app_password": "Appspecifik adgangskode"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log ind på iCloud igen",
+        "description": "iCloud afviste adgangskoden til {apple_id}. Skriv en ny appspecifik adgangskode.",
+        "data": {
+          "app_password": "Appspecifik adgangskode"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "iCloud afviste mailen eller adgangskoden.",
+      "cannot_connect": "Kunne ikke nå iCloud."
+    },
+    "abort": {
+      "already_configured": "Denne Apple-konto er allerede sat op.",
+      "reauth_successful": "Den nye adgangskode virker."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "iCloud Calendar",
+        "menu_options": {
+          "general": "Tjekinterval og kalendere",
+          "profiles": "Kalenderprofiler"
+        }
+      },
+      "general": {
+        "title": "Tjekinterval og kalendere",
+        "data": {
+          "scan_interval": "Tjek for ændringer hvert",
+          "calendars": "Kalendere der vises"
+        },
+        "data_description": {
+          "calendars": "Tomt viser alle."
+        }
+      },
+      "profiles": {
+        "title": "Kalenderprofiler",
+        "description": "Vælg en kalender. Tomt og Submit gemmer.",
+        "data": {
+          "calendar": "Kalender"
+        }
+      },
+      "profile": {
+        "title": "{calendar}",
+        "description": "iCloud-farve: {icloud_color}",
+        "data": {
+          "kind": "Type",
+          "name": "Visningsnavn",
+          "color": "Farve",
+          "icon": "Ikon",
+          "picture": "Billede",
+          "default_new": "Forvalgt ved nye aftaler"
+        },
+        "data_description": {
+          "name": "Tomt beholder iCloud-navnet.",
+          "picture": "Sti som /local/ellen.jpg, eller en webadresse."
+        }
+      }
+    },
+    "error": {
+      "invalid_picture": "Start med / eller http(s)://"
+    }
+  },
+  "selector": {
+    "calendar_kind": {
+      "options": {
+        "person": "Person",
+        "category": "Kategori"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Opdater",
+      "description": "Tjekker iCloud nu."
+    }
+  }
+}
