@@ -3,33 +3,41 @@
     "step": {
       "user": {
         "title": "CalDavPack",
-        "description": "Apple Account email and an app-specific password.",
+        "description": "Connect Home Assistant to your iCloud calendars.\n\n**Why not my normal Apple password?**\nApple does not let other apps use your normal password. Instead you create a separate password just for CalDavPack. It is called an *app-specific password*. You can delete it again at any time. Your Apple Account must have two-factor authentication turned on.\n\n**How to create the password**\n1. Open [Apple Account](https://account.apple.com/account/manage) and sign in.\n2. Go to **Sign-In and Security**, then **App-Specific Passwords**.\n3. Press **+**, type the name *CalDavPack* and press **Create**.\n4. Copy the password. It looks like `abcd-efgh-ijkl-mnop` and Apple shows it only once.\n5. Paste it in the last field below and press **Submit**.\n\nThe password is stored only in Home Assistant and is only sent to iCloud.",
         "data": {
           "apple_id": "Apple Account email",
           "app_password": "App-specific password"
+        },
+        "data_description": {
+          "apple_id": "The email address you sign in to your Apple Account with (your Apple ID).",
+          "app_password": "The password from step 4, like abcd-efgh-ijkl-mnop. Not your normal Apple password."
         }
       },
       "reauth_confirm": {
         "title": "Sign in to iCloud again",
-        "description": "iCloud refused the password for {apple_id}. Enter a new app-specific password.",
+        "description": "iCloud refused the password for {apple_id}. This often happens after you change your Apple Account password, because that removes all app-specific passwords. Create a new one and enter it below.\n\n**How to create the password**\n1. Open [Apple Account](https://account.apple.com/account/manage) and sign in.\n2. Go to **Sign-In and Security**, then **App-Specific Passwords**.\n3. Press **+**, type the name *CalDavPack* and press **Create**.\n4. Copy the password. It looks like `abcd-efgh-ijkl-mnop` and Apple shows it only once.\n5. Paste it below and press **Submit**.",
         "data": {
           "app_password": "App-specific password"
+        },
+        "data_description": {
+          "app_password": "The new password from step 4, like abcd-efgh-ijkl-mnop. Not your normal Apple password."
         }
       }
     },
     "error": {
-      "invalid_auth": "iCloud refused the email or password.",
-      "cannot_connect": "Could not reach iCloud."
+      "invalid_auth": "iCloud refused the login. Check that the email is your Apple Account email, and that you pasted an app-specific password like abcd-efgh-ijkl-mnop, not your normal Apple password. If it still fails, create a new app-specific password and try again.",
+      "cannot_connect": "Could not reach iCloud. Check that Home Assistant is online and try again in a minute."
     },
     "abort": {
-      "already_configured": "This Apple Account is already set up.",
-      "reauth_successful": "The new password works."
+      "already_configured": "This Apple Account is already set up. To change it, open CalDavPack under Settings, then Devices & services, and press Configure.",
+      "reauth_successful": "The new password works. CalDavPack is connected to iCloud again."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "CalDavPack",
+        "description": "Choose what you want to change.\n\n**Check interval and calendars**\nHow often Home Assistant asks iCloud for changes, and which of your iCloud calendars it shows.\n\n**Calendar profiles**\nSay what each calendar is: a *person* (for example Ellen) or a *category* (for example School). You can also give it a name, colour, icon and picture.",
         "menu_options": {
           "general": "Check interval and calendars",
           "profiles": "Calendar profiles"
@@ -37,24 +45,29 @@
       },
       "general": {
         "title": "Check interval and calendars",
+        "description": "Choose how often Home Assistant checks iCloud, and which calendars it shows. Press **Submit** to save.",
         "data": {
           "scan_interval": "Check for changes every",
           "calendars": "Calendars to show"
         },
         "data_description": {
-          "calendars": "Empty shows all."
+          "scan_interval": "In seconds, for example 120 for every 2 minutes. This is how long it can take before a change made somewhere else, like on your iPhone, shows up here. Lower is faster but uses more internet traffic.",
+          "calendars": "Tick the calendars Home Assistant should show. Leave all unticked to show every calendar."
         }
       },
       "profiles": {
         "title": "Calendar profiles",
-        "description": "Pick a calendar. Empty and Submit saves.",
+        "description": "A profile tells Home Assistant and your dashboard what a calendar is, for example a person or a category.\n\n1. Pick a calendar below and press **Submit**. Then you fill in its profile.\n2. Repeat for each calendar you want to set up. Calendars that are already set up show their type in brackets, for example *Ellen (person)*.\n3. When you are done, leave the calendar empty and press **Submit**. That saves everything.",
         "data": {
           "calendar": "Calendar"
+        },
+        "data_description": {
+          "calendar": "The calendar to set up. Leave empty to save and finish."
         }
       },
       "profile": {
         "title": "{calendar}",
-        "description": "iCloud colour: {icloud_color}",
+        "description": "Set up how **{calendar}** looks and behaves. Only the type is required. Everything else is optional.\n\nThe colour of this calendar in iCloud is {icloud_color}.\n\nPress **Submit** to save this calendar. You can then pick the next one.",
         "data": {
           "kind": "Type",
           "name": "Display name",
@@ -64,13 +77,17 @@
           "default_new": "Pre-selected for new events"
         },
         "data_description": {
-          "name": "Empty keeps the iCloud name.",
-          "picture": "Path such as /local/ellen.jpg, or a web address."
+          "kind": "Person is shown as a person, for example Ellen or Sirid. Category is shown as a category you can switch on and off, for example School or Birthdays. Dashboard cards that understand profiles, like the family calendar card, use this.",
+          "name": "The name shown in Home Assistant. Leave empty to keep the iCloud name.",
+          "color": "The colour of this calendar's events. Leave empty to use the iCloud colour.",
+          "icon": "A small symbol for this calendar, for example the school symbol for a School category. Pick one from the list.",
+          "picture": "A photo, for example of the person. Use a path like /local/ellen.jpg (the file ellen.jpg in the www folder of your Home Assistant) or a web address.",
+          "default_new": "Turn on if this calendar should already be ticked when you create a new event. Leave off if you want to pick it yourself each time."
         }
       }
     },
     "error": {
-      "invalid_picture": "Start with / or http(s)://"
+      "invalid_picture": "The picture must be a path that starts with / (for example /local/ellen.jpg) or a web address that starts with http:// or https://."
     }
   },
   "selector": {
@@ -84,7 +101,7 @@
   "services": {
     "refresh": {
       "name": "Refresh",
-      "description": "Checks iCloud now."
+      "description": "Checks iCloud now instead of waiting for the next check."
     }
   }
 }

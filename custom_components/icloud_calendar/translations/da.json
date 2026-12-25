@@ -3,33 +3,41 @@
     "step": {
       "user": {
         "title": "CalDavPack",
-        "description": "Apple-konto (mail) og en appspecifik adgangskode.",
+        "description": "Forbind Home Assistant til dine iCloud-kalendere.\n\n**Hvorfor ikke min almindelige Apple-adgangskode?**\nApple lader ikke andre apps bruge din almindelige adgangskode. I stedet laver du en separat adgangskode kun til CalDavPack. Den hedder en *appspecifik adgangskode*, og du kan slette den igen når som helst. Din Apple-konto skal have tofaktorgodkendelse slået til.\n\n**Sådan laver du adgangskoden**\n1. Åbn [Apple Account](https://account.apple.com/account/manage) og log ind.\n2. Gå til **Sign-In and Security** og derefter **App-Specific Passwords**.\n3. Tryk på **+**, skriv navnet *CalDavPack* og tryk på **Create**.\n4. Kopiér adgangskoden. Den ser ud som `abcd-efgh-ijkl-mnop`, og Apple viser den kun én gang.\n5. Indsæt den i det sidste felt herunder og tryk på **Submit**.\n\nAdgangskoden gemmes kun i Home Assistant og sendes kun til iCloud.",
         "data": {
           "apple_id": "Apple-konto (mail)",
           "app_password": "Appspecifik adgangskode"
+        },
+        "data_description": {
+          "apple_id": "Den mailadresse, du logger ind på din Apple-konto med (dit Apple-ID).",
+          "app_password": "Adgangskoden fra trin 4, som abcd-efgh-ijkl-mnop. Ikke din almindelige Apple-adgangskode."
         }
       },
       "reauth_confirm": {
         "title": "Log ind på iCloud igen",
-        "description": "iCloud afviste adgangskoden til {apple_id}. Skriv en ny appspecifik adgangskode.",
+        "description": "iCloud afviste adgangskoden til {apple_id}. Det sker ofte, når du har skiftet din Apple-adgangskode, fordi alle appspecifikke adgangskoder så bliver fjernet. Lav en ny og skriv den herunder.\n\n**Sådan laver du adgangskoden**\n1. Åbn [Apple Account](https://account.apple.com/account/manage) og log ind.\n2. Gå til **Sign-In and Security** og derefter **App-Specific Passwords**.\n3. Tryk på **+**, skriv navnet *CalDavPack* og tryk på **Create**.\n4. Kopiér adgangskoden. Den ser ud som `abcd-efgh-ijkl-mnop`, og Apple viser den kun én gang.\n5. Indsæt den herunder og tryk på **Submit**.",
         "data": {
           "app_password": "Appspecifik adgangskode"
+        },
+        "data_description": {
+          "app_password": "Den nye adgangskode fra trin 4, som abcd-efgh-ijkl-mnop. Ikke din almindelige Apple-adgangskode."
         }
       }
     },
     "error": {
-      "invalid_auth": "iCloud afviste mailen eller adgangskoden.",
-      "cannot_connect": "Kunne ikke nå iCloud."
+      "invalid_auth": "iCloud afviste loginet. Tjek at mailen er din Apple-konto, og at du har indsat en appspecifik adgangskode som abcd-efgh-ijkl-mnop, ikke din almindelige Apple-adgangskode. Virker det stadig ikke, så lav en ny appspecifik adgangskode og prøv igen.",
+      "cannot_connect": "Kunne ikke nå iCloud. Tjek at Home Assistant er online, og prøv igen om et minut."
     },
     "abort": {
-      "already_configured": "Denne Apple-konto er allerede sat op.",
-      "reauth_successful": "Den nye adgangskode virker."
+      "already_configured": "Denne Apple-konto er allerede sat op. Vil du ændre den, så åbn CalDavPack under Settings, Devices & services og tryk på Configure.",
+      "reauth_successful": "Den nye adgangskode virker. CalDavPack er forbundet til iCloud igen."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "CalDavPack",
+        "description": "Vælg, hvad du vil ændre.\n\n**Tjekinterval og kalendere**\nHvor ofte Home Assistant spørger iCloud om ændringer, og hvilke af dine iCloud-kalendere den viser.\n\n**Kalenderprofiler**\nFortæl hvad hver kalender er: en *person* (fx Ellen) eller en *kategori* (fx Skole). Du kan også give den navn, farve, ikon og billede.",
         "menu_options": {
           "general": "Tjekinterval og kalendere",
           "profiles": "Kalenderprofiler"
@@ -37,24 +45,29 @@
       },
       "general": {
         "title": "Tjekinterval og kalendere",
+        "description": "Vælg hvor ofte Home Assistant tjekker iCloud, og hvilke kalendere den viser. Tryk på **Submit** for at gemme.",
         "data": {
           "scan_interval": "Tjek for ændringer hvert",
           "calendars": "Kalendere der vises"
         },
         "data_description": {
-          "calendars": "Tomt viser alle."
+          "scan_interval": "I sekunder, fx 120 for hvert 2. minut. Så lang tid kan der gå, før en ændring lavet et andet sted, fx på din iPhone, dukker op her. Lavere er hurtigere, men bruger mere internettrafik.",
+          "calendars": "Sæt hak ved de kalendere, Home Assistant skal vise. Lad alle være uden hak for at vise alle kalendere."
         }
       },
       "profiles": {
         "title": "Kalenderprofiler",
-        "description": "Vælg en kalender. Tomt og Submit gemmer.",
+        "description": "En profil fortæller Home Assistant og dit dashboard, hvad en kalender er, fx en person eller en kategori.\n\n1. Vælg en kalender herunder og tryk på **Submit**. Så udfylder du dens profil.\n2. Gentag for hver kalender, du vil sætte op. Kalendere, der allerede er sat op, viser deres type i parentes, fx *Ellen (person)*.\n3. Når du er færdig, så lad kalenderen stå tom og tryk på **Submit**. Så gemmes alt.",
         "data": {
           "calendar": "Kalender"
+        },
+        "data_description": {
+          "calendar": "Kalenderen der skal sættes op. Lad stå tom for at gemme og afslutte."
         }
       },
       "profile": {
         "title": "{calendar}",
-        "description": "iCloud-farve: {icloud_color}",
+        "description": "Sæt op, hvordan **{calendar}** ser ud og opfører sig. Kun typen er påkrævet. Resten er valgfrit.\n\nFarven på denne kalender i iCloud er {icloud_color}.\n\nTryk på **Submit** for at gemme denne kalender. Bagefter kan du vælge den næste.",
         "data": {
           "kind": "Type",
           "name": "Visningsnavn",
@@ -64,13 +77,17 @@
           "default_new": "Forvalgt ved nye aftaler"
         },
         "data_description": {
-          "name": "Tomt beholder iCloud-navnet.",
-          "picture": "Sti som /local/ellen.jpg, eller en webadresse."
+          "kind": "Person vises som en person, fx Ellen eller Sirid. Kategori vises som en kategori, du kan tænde og slukke, fx Skole eller Fødselsdage. Dashboardkort, der forstår profiler, som familiekalender-kortet, bruger det.",
+          "name": "Navnet der vises i Home Assistant. Lad stå tomt for at beholde iCloud-navnet.",
+          "color": "Farven på denne kalenders aftaler. Lad stå tomt for at bruge iCloud-farven.",
+          "icon": "Et lille symbol til kalenderen, fx skolesymbolet til kategorien Skole. Vælg et fra listen.",
+          "picture": "Et foto, fx af personen. Brug en sti som /local/ellen.jpg (filen ellen.jpg i mappen www i din Home Assistant) eller en webadresse.",
+          "default_new": "Slå til, hvis kalenderen allerede skal have hak, når du laver en ny aftale. Lad stå slukket, hvis du selv vil vælge den hver gang."
         }
       }
     },
     "error": {
-      "invalid_picture": "Start med / eller http(s)://"
+      "invalid_picture": "Billedet skal være en sti, der starter med / (fx /local/ellen.jpg), eller en webadresse, der starter med http:// eller https://."
     }
   },
   "selector": {
@@ -84,7 +101,7 @@
   "services": {
     "refresh": {
       "name": "Opdater",
-      "description": "Tjekker iCloud nu."
+      "description": "Tjekker iCloud nu i stedet for at vente på næste tjek."
     }
   }
 }
