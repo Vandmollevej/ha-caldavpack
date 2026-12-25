@@ -23,7 +23,7 @@ Kopiér mappen `custom_components/icloud_calendar` til `/config/custom_component
 
 ## 5. Tilføj integrationen
 
-Settings → Devices & services → Add integration → **iCloud Calendar**.
+Settings → Devices & services → Add integration → **CalDavPack**.
 Skriv Apple-konto-mailen og den appspecifikke adgangskode.
 Hver kalender får en `calendar`-entitet, fx `calendar.ellen`, med attributterne `color` og `read_only`.
 
@@ -34,7 +34,7 @@ Tjek også, at en aftale lavet på iPhone dukker op her (der går højst interva
 
 ## Personer og kategorier
 
-Settings → Devices & services → iCloud Calendar → Configure → **Calendar profiles**.
+Settings → Devices & services → CalDavPack → Configure → **Calendar profiles**.
 Vælg en kalender og sæt: Type (**Person** eller **Category**), Display name, Colour, Icon, Picture (fx `/local/ellen.jpg`) og «Pre-selected for new events».
 Når du er færdig: lad kalender-feltet stå tomt og tryk Submit.
 Kortet læser det fra kalenderens attributter: `kind`, `display_name`, `color`, `default_for_new_events`, `icon` og `entity_picture`.

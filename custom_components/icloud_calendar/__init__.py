@@ -1,4 +1,4 @@
-"""iCloud Calendar: your iCloud calendars as Home Assistant calendars, with full editing."""
+"""CalDavPack: your iCloud calendars as Home Assistant calendars, with full editing."""
 
 from __future__ import annotations
 

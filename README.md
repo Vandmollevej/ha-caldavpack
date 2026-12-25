@@ -1,4 +1,4 @@
-# iCloud Calendar
+# CalDavPack
 
 A Home Assistant integration that talks CalDAV directly to iCloud and gives every iCloud calendar (your own and the ones shared with you) a real `calendar` entity.
 

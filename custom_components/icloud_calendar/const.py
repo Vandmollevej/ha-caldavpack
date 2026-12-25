@@ -1,4 +1,4 @@
-"""Constants for iCloud Calendar."""
+"""Constants for CalDavPack."""
 
 from __future__ import annotations
 

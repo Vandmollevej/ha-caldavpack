@@ -1,6 +1,6 @@
 {
   "domain": "icloud_calendar",
-  "name": "iCloud Calendar",
+  "name": "CalDavPack",
   "codeowners": [],
   "config_flow": true,
   "dependencies": ["calendar"],

@@ -17,7 +17,7 @@ from icalendar import Calendar, Event, vRecur
 _LOGGER = logging.getLogger(__name__)
 
 THIS_AND_FUTURE = "THISANDFUTURE"
-PRODID = "-//Home Assistant//iCloud Calendar//EN"
+PRODID = "-//Home Assistant//CalDavPack//EN"
 
 type Moment = date | datetime
 

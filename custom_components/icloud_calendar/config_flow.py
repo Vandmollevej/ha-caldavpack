@@ -1,4 +1,4 @@
-"""Set up iCloud Calendar with an Apple ID and an app-specific password."""
+"""Set up CalDavPack with an Apple ID and an app-specific password."""
 
 from __future__ import annotations
 

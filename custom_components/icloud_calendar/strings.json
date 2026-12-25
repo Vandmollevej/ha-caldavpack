@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "iCloud Calendar",
+        "title": "CalDavPack",
         "description": "Apple Account email and an app-specific password.",
         "data": {
           "apple_id": "Apple Account email",
@@ -29,7 +29,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "iCloud Calendar",
+        "title": "CalDavPack",
         "menu_options": {
           "general": "Check interval and calendars",
           "profiles": "Calendar profiles"
